@@ -53,3 +53,44 @@
   if (m) text.push(m + (m === 1 ? " mo" : " mos"));
   group.querySelector(".tenure").textContent = text.join(" ");
 })();
+
+(function () {
+  var c = document.querySelector("[data-carousel]");
+  if (!c) return;
+  var slides = Array.prototype.slice.call(c.querySelectorAll(".slide"));
+  var viewport = c.querySelector(".slides");
+  var dotsBox = c.querySelector(".car-dots");
+  var index = 0;
+  var dots = slides.map(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "car-dot";
+    b.setAttribute("aria-label", "Case study " + (i + 1) + " of " + slides.length);
+    b.addEventListener("click", function () { show(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("is-active", k === index); });
+    dots.forEach(function (d, k) {
+      if (k === index) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
+  }
+  c.querySelector("[data-prev]").addEventListener("click", function () { show(index - 1); });
+  c.querySelector("[data-next]").addEventListener("click", function () { show(index + 1); });
+  viewport.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { show(index - 1); e.preventDefault(); }
+    if (e.key === "ArrowRight") { show(index + 1); e.preventDefault(); }
+  });
+  var x0 = null;
+  viewport.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  c.classList.add("is-ready");
+  show(0);
+})();
