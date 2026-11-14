@@ -94,3 +94,33 @@
   c.classList.add("is-ready");
   show(0);
 })();
+
+(function () {
+  var dlg = document.getElementById("lightbox");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = document.getElementById("lb-img");
+  var zoomBtn = dlg.querySelector("[data-lb-zoom]");
+  var closeBtn = dlg.querySelector("[data-lb-close]");
+  var scroller = dlg.querySelector(".lb-scroll");
+  var narrow = window.matchMedia("(max-width: 720px)");
+  function setZoom(on) {
+    dlg.classList.toggle("is-zoom", on);
+    zoomBtn.textContent = on ? "Fit to screen" : "Zoom in";
+    scroller.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.slide-art.has-img") : null;
+    if (!a) return;
+    e.preventDefault();
+    var thumb = a.querySelector("img");
+    img.src = a.getAttribute("href");
+    img.alt = thumb ? thumb.alt : "";
+    setZoom(narrow.matches);
+    document.documentElement.style.overflow = "hidden";
+    dlg.showModal();
+  });
+  zoomBtn.addEventListener("click", function () { setZoom(!dlg.classList.contains("is-zoom")); });
+  closeBtn.addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+})();
