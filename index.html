@@ -86,6 +86,44 @@
     <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Case studies">
       <div class="slides" tabindex="0">
         <article class="slide" aria-roledescription="slide" aria-label="1 of 10">
+          <a class="slide-art has-img" href="assets/projects/crownauto-agent-flow.svg" target="_blank" rel="noopener" title="Click to enlarge">
+            <img src="assets/projects/crownauto-agent-flow.svg" alt="Flow diagram of CrownAuto Insurance AI: a customer message goes to a supervisor, which routes it to the Quote, Claims or Policy Q&amp;A agent. Each agent calls only its own tools, then sends the reply back to the customer." width="960" height="790">
+            <span class="art-hint">Click to enlarge</span>
+          </a>
+          <div class="slide-body">
+            <h3>CrownAuto Insurance AI</h3>
+            <p>Multi-agent AI assistant for a fictional Canadian auto insurer. A LangGraph supervisor routes each chat to a Quote, Claims (photo damage analysis) or Policy Q&amp;A (RAG over ChromaDB) agent. Tested Python code does the pricing and payout maths, not the LLM.</p>
+            <p class="tech">LangGraph, OpenAI, ChromaDB, FastAPI, Python, Server-Sent Events</p>
+            <a class="btn primary" href="https://github.com/JassalCorp-AI-Lab/CrownAuto-Insurance-AI" target="_blank" rel="noopener">Read case study</a>
+          </div>
+          <div class="facts-panel">
+            <ul class="stat-tiles">
+              <li><b>4</b><span>agents</span></li>
+              <li><b>7</b><span>tools</span></li>
+              <li><b>50</b><span>tests</span></li>
+              <li><b>&lt;$0.10</b><span>target cost per chat</span></li>
+              <li><b>~1 min</b><span>to set up</span></li>
+            </ul>
+            <div class="facts-cols">
+              <div class="meters">
+                <div class="meter">
+                  <div class="meter-head"><b>Difficulty</b><span>Intermediate, 3/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Difficulty" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><i style="width:60%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Depth</b><span>Moderate, 3/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><i style="width:60%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Maturity</b><span>Prototype</span></div>
+                  <div class="meter-bar" role="img" aria-label="Maturity: prototype stage, between idea and production"><i style="width:36%"></i></div>
+                  <div class="meter-scale"><span>Idea</span><span class="on">Demo</span><span>Pilot</span><span>Production</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="slide" aria-roledescription="slide" aria-label="2 of 10">
           <a class="slide-art has-img" href="assets/projects/ticket-switchboard-architecture.svg" target="_blank" rel="noopener" title="Click to enlarge">
             <img src="assets/projects/ticket-switchboard-architecture.svg" alt="Architecture diagram of Ticket Switchboard on AWS: CloudFront and S3 serve the app, Cognito signs users in, API Gateway invokes a Lambda that calls Bedrock and writes to DynamoDB, and a DynamoDB stream triggers a notifier Lambda that publishes to SNS" width="1500" height="1074">
             <span class="art-hint">Click to enlarge</span>
@@ -122,21 +160,6 @@
               </div>
             </div>
           </div>
-        </article>
-        <article class="slide" aria-roledescription="slide" aria-label="2 of 10">
-          <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>
-          <div class="slide-body">
-            <h3>Project 2</h3>
-            <p>Short description coming soon.</p>
-            <a class="btn primary" href="projects/project-2.html">Read case study</a>
-          </div>
-          <dl class="slide-facts">
-            <div><dt>Difficulty</dt><dd>Coming soon</dd></div>
-            <div><dt>Depth</dt><dd>Coming soon</dd></div>
-            <div><dt>Maturity</dt><dd>Coming soon</dd></div>
-            <div><dt>Scope</dt><dd>Coming soon</dd></div>
-            <div><dt>Cost and build time</dt><dd>Coming soon</dd></div>
-          </dl>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="3 of 10">
           <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>
