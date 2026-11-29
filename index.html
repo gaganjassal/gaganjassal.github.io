@@ -101,8 +101,8 @@
               <li><b>4</b><span>agents</span></li>
               <li><b>7</b><span>tools</span></li>
               <li><b>50</b><span>tests</span></li>
-              <li><b>&lt;$0.10</b><span>target cost per chat</span></li>
-              <li><b>~1 min</b><span>to set up</span></li>
+              <li><b>&lt;$0.10</b><span>per chat, target</span></li>
+              <li><b>~1 min</b><span>to stand up</span></li>
             </ul>
             <div class="facts-cols">
               <div class="meters">
@@ -115,9 +115,9 @@
                   <div class="meter-bar" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><i style="width:60%"></i></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><b>Maturity</b><span>Prototype</span></div>
-                  <div class="meter-bar" role="img" aria-label="Maturity: prototype stage, between idea and production"><i style="width:36%"></i></div>
-                  <div class="meter-scale"><span>Idea</span><span class="on">Demo</span><span>Pilot</span><span>Production</span></div>
+                  <div class="meter-head"><b>Maturity</b><span>Prototype, 1/5</span></div>
+                  <div class="meter-bar steps" role="meter" aria-label="Maturity: Prototype, level 1 of 5" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><i style="width:20%"></i></div>
+                  <div class="meter-scale steps"><span class="on">Prototype</span><span>Demo</span><span>Hardened</span><span>Pre-prod</span><span>Prod</span></div>
                 </div>
               </div>
             </div>
@@ -137,10 +137,10 @@
           <div class="facts-panel">
             <ul class="stat-tiles">
               <li><b>9</b><span>AWS services</span></li>
-              <li><b>2</b><span>Lambdas</span></li>
-              <li><b>~56</b><span>resources</span></li>
-              <li><b>&lt;$0.50</b><span>total cost</span></li>
-              <li><b>~8 min</b><span>to deploy</span></li>
+              <li><b>56</b><span>resources</span></li>
+              <li><b>25</b><span>tests</span></li>
+              <li><b>&lt;$0.50</b><span>to run a demo, est.</span></li>
+              <li><b>~8 min</b><span>to stand up</span></li>
             </ul>
             <div class="facts-cols">
               <div class="meters">
@@ -153,28 +153,51 @@
                   <div class="meter-bar" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"><i style="width:40%"></i></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><b>Maturity</b><span>Dev / demo</span></div>
-                  <div class="meter-bar" role="img" aria-label="Maturity: demo stage, between idea and production"><i style="width:36%"></i></div>
-                  <div class="meter-scale"><span>Idea</span><span class="on">Demo</span><span>Pilot</span><span>Production</span></div>
+                  <div class="meter-head"><b>Maturity</b><span>Dev / demo, 2/5</span></div>
+                  <div class="meter-bar steps" role="meter" aria-label="Maturity: Dev / demo, level 2 of 5" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"><i style="width:40%"></i></div>
+                  <div class="meter-scale steps"><span>Prototype</span><span class="on">Demo</span><span>Hardened</span><span>Pre-prod</span><span>Prod</span></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="3 of 10">
-          <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>
+          <a class="slide-art has-img" href="assets/projects/loan-eligibility-ml-sagemaker-canvas-architecture.svg" target="_blank" rel="noopener" title="Click to enlarge">
+            <img src="assets/projects/loan-eligibility-ml-sagemaker-canvas-architecture.svg" alt="Architecture of Loan Eligibility ML: a raw CSV is cleaned in a Canvas Data Wrangler flow with custom Python transforms, trained with an AutoML build and deployed as a real-time endpoint. An application calls API Gateway and Lambda, which clean the input with the same transform files and invoke the endpoint." width="1280" height="720">
+            <span class="art-hint">Click to enlarge</span>
+          </a>
           <div class="slide-body">
-            <h3>Project 3</h3>
-            <p>Short description coming soon.</p>
-            <a class="btn primary" href="projects/project-3.html">Read case study</a>
+            <h3>Loan Eligibility ML</h3>
+            <p>Loan approval model built end to end on AWS. Messy raw applications are cleaned in SageMaker Canvas, trained with AutoML and served from a real-time endpoint behind API Gateway and Lambda. The same transform files run in training and at prediction time, so there is no training-serving skew.</p>
+            <p class="tech">SageMaker Canvas, Data Wrangler, SageMaker endpoint, Lambda, API Gateway, Python, pandas</p>
+            <a class="btn primary" href="https://github.com/JassalCorp-AI-Lab/Loan-Eligibility-ML-SageMaker-Canvas" target="_blank" rel="noopener">Read case study</a>
           </div>
-          <dl class="slide-facts">
-            <div><dt>Difficulty</dt><dd>Coming soon</dd></div>
-            <div><dt>Depth</dt><dd>Coming soon</dd></div>
-            <div><dt>Maturity</dt><dd>Coming soon</dd></div>
-            <div><dt>Scope</dt><dd>Coming soon</dd></div>
-            <div><dt>Cost and build time</dt><dd>Coming soon</dd></div>
-          </dl>
+          <div class="facts-panel">
+            <ul class="stat-tiles">
+              <li><b>9</b><span>features</span></li>
+              <li><b>~49k</b><span>training rows</span></li>
+              <li><b>79.9%</b><span>held-out accuracy</span></li>
+              <li><b>&lt;$15</b><span>to train, est.</span></li>
+              <li><b>&lt;20 min</b><span>to train (Quick build)</span></li>
+            </ul>
+            <div class="facts-cols">
+              <div class="meters">
+                <div class="meter">
+                  <div class="meter-head"><b>Difficulty</b><span>Easy, 2/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Difficulty" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"><i style="width:40%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Depth</b><span>Broad, shallow, 2/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"><i style="width:40%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Maturity</b><span>Prototype, 1/5</span></div>
+                  <div class="meter-bar steps" role="meter" aria-label="Maturity: Prototype, level 1 of 5" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><i style="width:20%"></i></div>
+                  <div class="meter-scale steps"><span class="on">Prototype</span><span>Demo</span><span>Hardened</span><span>Pre-prod</span><span>Prod</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="4 of 10">
           <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>

@@ -315,3 +315,9 @@ dialog#lightbox::backdrop{background:rgba(10,10,10,.7)}
 .lb-scroll{overflow:auto;max-height:calc(94vh - 58px);background:#fff;-webkit-overflow-scrolling:touch}
 .lb-scroll img{display:block;width:100%;height:auto}
 dialog#lightbox.is-zoom .lb-scroll img{width:1500px;max-width:none}
+
+/* project-metrics: 5-step maturity meter */
+.meter-bar.steps{background:repeating-linear-gradient(90deg,var(--border) 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+.meter-bar.steps i{border-radius:5px 0 0 5px}
+.meter-scale.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.meter-scale.steps span{text-align:center;white-space:nowrap}
