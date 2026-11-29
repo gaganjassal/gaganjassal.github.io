@@ -315,3 +315,16 @@ dialog#lightbox::backdrop{background:rgba(10,10,10,.7)}
 .lb-scroll{overflow:auto;max-height:calc(94vh - 58px);background:#fff;-webkit-overflow-scrolling:touch}
 .lb-scroll img{display:block;width:100%;height:auto}
 dialog#lightbox.is-zoom .lb-scroll img{width:1500px;max-width:none}
+
+/* project-metrics: 5-step maturity meter */
+.meter-bar.steps{background:repeating-linear-gradient(90deg,var(--border) 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+.meter-bar.steps i{border-radius:5px 0 0 5px}
+.meter-scale.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.meter-scale.steps span{text-align:center;white-space:nowrap}
+
+/* project-metrics: focus badges next to the slide title, strongest first */
+.slide-body h3 .focus{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:10px;flex-wrap:wrap}
+.slide-body h3 .focus span{border-radius:999px;font-family:var(--mono);line-height:1.5;letter-spacing:.02em;white-space:nowrap}
+.slide-body h3 .focus .f1{padding:3px 11px;font-size:.78rem;font-weight:600;background:var(--accent);color:var(--on-accent)}
+.slide-body h3 .focus .f2{padding:2px 9px;font-size:.68rem;font-weight:500;background:var(--added-bg);color:var(--added-fg)}
+.slide-body h3 .focus .f3{padding:1px 8px;font-size:.62rem;font-weight:400;border:1px solid var(--border);color:var(--muted)}
