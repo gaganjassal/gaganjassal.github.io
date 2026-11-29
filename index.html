@@ -86,6 +86,44 @@
     <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Case studies">
       <div class="slides" tabindex="0">
         <article class="slide" aria-roledescription="slide" aria-label="1 of 10">
+          <a class="slide-art has-img" href="assets/projects/contract-review-rag-langchain-aws-architecture.svg" target="_blank" rel="noopener" title="Click to enlarge">
+            <img src="assets/projects/contract-review-rag-langchain-aws-architecture.svg" alt="A lawyer signs in with Cognito and opens the React app through CloudFront, which serves it from S3 and forwards /api calls to an ALB in front of a FastAPI service on ECS Fargate. The service searches clauses in RDS PostgreSQL with pgvector, keeps contract files in S3, embeds with Bedrock Titan, answers with Claude (Bedrock as fallback) and sends traces to LangSmith; GitHub Actions pushes the image to ECR." width="816" height="459">
+            <span class="art-hint">Click to enlarge</span>
+          </a>
+          <div class="slide-body">
+            <h3>ContractReview <span class="focus" aria-label="Focus, highest first: RAG, Guardrails, AWS"><span class="f1">RAG</span><span class="f2">Guardrails</span><span class="f3">AWS</span></span></h3>
+            <p>Contract-review workbench for an in-house legal team. Hybrid search (pgvector and BM25 with cross-encoder reranking) finds the clauses, Claude answers with citations, and a second pass fact-checks every claim. Presidio hides personal names before anything reaches the model.</p>
+            <p class="tech">Anthropic Claude, LangChain, PostgreSQL + pgvector, FastAPI, React, Presidio, Terraform, AWS</p>
+            <a class="btn primary" href="https://github.com/gaganjassal/Contract-Review-RAG-LangChain-AWS" target="_blank" rel="noopener">Read case study</a>
+          </div>
+          <div class="facts-panel">
+            <ul class="stat-tiles">
+              <li><b>9</b><span>agents</span></li>
+              <li><b>1</b><span>tool</span></li>
+              <li><b>230</b><span>tests</span></li>
+              <li><b>~$0.05</b><span>per question</span></li>
+              <li><b>~16 min</b><span>to stand up</span></li>
+            </ul>
+            <div class="facts-cols">
+              <div class="meters">
+                <div class="meter">
+                  <div class="meter-head"><b>Difficulty</b><span>Advanced, 4/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Difficulty" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4"><i style="width:80%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Depth</b><span>Moderate, 3/5</span></div>
+                  <div class="meter-bar" role="meter" aria-label="Depth" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><i style="width:60%"></i></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><b>Maturity</b><span>Hardened demo, 3/5</span></div>
+                  <div class="meter-bar steps" role="meter" aria-label="Maturity: Hardened demo, level 3 of 5" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3"><i style="width:60%"></i></div>
+                  <div class="meter-scale steps"><span>Prototype</span><span>Demo</span><span class="on">Hardened</span><span>Pre-prod</span><span>Prod</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="slide" aria-roledescription="slide" aria-label="2 of 10">
           <a class="slide-art has-img" href="assets/projects/crownauto-agent-flow.svg" target="_blank" rel="noopener" title="Click to enlarge">
             <img src="assets/projects/crownauto-agent-flow.svg" alt="Flow diagram of CrownAuto Insurance AI: a customer message goes to a supervisor, which routes it to the Quote, Claims or Policy Q&amp;A agent. Each agent calls only its own tools, then sends the reply back to the customer." width="960" height="790">
             <span class="art-hint">Click to enlarge</span>
@@ -123,7 +161,7 @@
             </div>
           </div>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="2 of 10">
+        <article class="slide" aria-roledescription="slide" aria-label="3 of 10">
           <a class="slide-art has-img" href="assets/projects/ticket-switchboard-architecture.svg" target="_blank" rel="noopener" title="Click to enlarge">
             <img src="assets/projects/ticket-switchboard-architecture.svg" alt="Architecture diagram of Ticket Switchboard on AWS: CloudFront and S3 serve the app, Cognito signs users in, API Gateway invokes a Lambda that calls Bedrock and writes to DynamoDB, and a DynamoDB stream triggers a notifier Lambda that publishes to SNS" width="1500" height="1074">
             <span class="art-hint">Click to enlarge</span>
@@ -161,7 +199,7 @@
             </div>
           </div>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="3 of 10">
+        <article class="slide" aria-roledescription="slide" aria-label="4 of 10">
           <a class="slide-art has-img" href="assets/projects/loan-eligibility-ml-sagemaker-canvas-architecture.svg" target="_blank" rel="noopener" title="Click to enlarge">
             <img src="assets/projects/loan-eligibility-ml-sagemaker-canvas-architecture.svg" alt="Architecture of Loan Eligibility ML: a raw CSV is cleaned in a Canvas Data Wrangler flow with custom Python transforms, trained with an AutoML build and deployed as a real-time endpoint. An application calls API Gateway and Lambda, which clean the input with the same transform files and invoke the endpoint." width="1280" height="720">
             <span class="art-hint">Click to enlarge</span>
@@ -198,21 +236,6 @@
               </div>
             </div>
           </div>
-        </article>
-        <article class="slide" aria-roledescription="slide" aria-label="4 of 10">
-          <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>
-          <div class="slide-body">
-            <h3>Project 4</h3>
-            <p>Short description coming soon.</p>
-            <a class="btn primary" href="projects/project-4.html">Read case study</a>
-          </div>
-          <dl class="slide-facts">
-            <div><dt>Difficulty</dt><dd>Coming soon</dd></div>
-            <div><dt>Depth</dt><dd>Coming soon</dd></div>
-            <div><dt>Maturity</dt><dd>Coming soon</dd></div>
-            <div><dt>Scope</dt><dd>Coming soon</dd></div>
-            <div><dt>Cost and build time</dt><dd>Coming soon</dd></div>
-          </dl>
         </article>
         <article class="slide" aria-roledescription="slide" aria-label="5 of 10">
           <div class="slide-art" aria-hidden="true"><span>Architecture diagram<br>coming soon</span></div>
